@@ -22,8 +22,16 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 #recBtn{display:flex;align-items:center;gap:8px}#recBtn i{width:13px;height:13px;border-radius:50%;background:#ff2d55;display:inline-block}#recBtn.on{background:#ff2d55}#recBtn.on i{background:#fff;border-radius:3px}
 #recT{font:700 14px Arial;min-width:34px}
 #spd{position:absolute;right:16px;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 4px);font:400 54px Anton,Impact,sans-serif;text-shadow:0 2px 12px rgba(0,0,0,.6);text-align:center;line-height:.9}#spd small{display:block;font:700 12px Arial;opacity:.7}
+#nosBar{width:90px;height:7px;border-radius:5px;background:rgba(255,255,255,.18);margin:6px auto 0;overflow:hidden}#nosBar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#3ad1ff,#a45bff)}
+#stars{position:absolute;right:14px;top:calc(max(10px,env(safe-area-inset-top)) + 4px);font-size:24px;letter-spacing:2px;text-shadow:0 2px 8px #000}#stars b{color:rgba(255,255,255,.22)}#stars b.on{color:#ffc83d}
+#big{position:fixed;top:30%;left:50%;transform:translate(-50%,-50%) scale(.8);font:400 64px Anton,Impact;color:#ff2d55;text-shadow:0 4px 24px #000;opacity:0;transition:.3s;text-align:center;pointer-events:none}#big small{display:block;font:900 22px Vazirmatn;color:#fff}#big.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.pedal.small{width:64px;height:64px;font-size:13px}#nos{right:14px;bottom:calc(max(18px,env(safe-area-inset-bottom)) + 170px);background:rgba(58,160,255,.35)}#hand{right:180px;bottom:calc(max(18px,env(safe-area-inset-bottom)) + 10px)}
 #keys{position:absolute;left:16px;bottom:16px;font-size:12px;opacity:.75;line-height:1.7;direction:rtl;text-shadow:0 1px 4px #000}
-body.touch #keys{display:none}
+body.touch #nosBar{width:90px;height:7px;border-radius:5px;background:rgba(255,255,255,.18);margin:6px auto 0;overflow:hidden}#nosBar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#3ad1ff,#a45bff)}
+#stars{position:absolute;right:14px;top:calc(max(10px,env(safe-area-inset-top)) + 4px);font-size:24px;letter-spacing:2px;text-shadow:0 2px 8px #000}#stars b{color:rgba(255,255,255,.22)}#stars b.on{color:#ffc83d}
+#big{position:fixed;top:30%;left:50%;transform:translate(-50%,-50%) scale(.8);font:400 64px Anton,Impact;color:#ff2d55;text-shadow:0 4px 24px #000;opacity:0;transition:.3s;text-align:center;pointer-events:none}#big small{display:block;font:900 22px Vazirmatn;color:#fff}#big.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.pedal.small{width:64px;height:64px;font-size:13px}#nos{right:14px;bottom:calc(max(18px,env(safe-area-inset-bottom)) + 170px);background:rgba(58,160,255,.35)}#hand{right:180px;bottom:calc(max(18px,env(safe-area-inset-bottom)) + 10px)}
+#keys{display:none}
 #touch{display:none}body.touch #touch{display:block}
 #steer{position:absolute;left:18px;bottom:calc(max(18px,env(safe-area-inset-bottom)) + 6px);width:170px;height:76px;border-radius:40px;background:rgba(255,255,255,.12);pointer-events:auto;display:flex;align-items:center;justify-content:center}
 #knob{width:62px;height:62px;border-radius:50%;background:rgba(255,255,255,.85);box-shadow:0 4px 18px rgba(0,0,0,.4)}
@@ -40,14 +48,14 @@ body.touch #spd{right:12px;font-size:40px}
 <div id="loading"><h1>GALATA · MEHRDAD GARDI</h1><div id="ldText">در حال آماده‌سازی…</div><div class="bar"><div id="ldBar"></div></div></div>
 <div id="ui">
   <div id="top"><button class="btn" id="recBtn"><i></i><span>ضبط ویدیو</span><span id="recT"></span></button><button class="btn" id="camBtn">🎥 دوربین</button><button class="btn" id="hideBtn">👁 مخفی‌کردن دکمه‌ها</button><a class="btn" href="./" style="text-decoration:none">بازی اصلی</a></div>
-  <div id="spd">0<small>KM/H</small></div>
+  <div id="spd">0<small>KM/H · <span id="gear">1</span></small><div id="nosBar"><i></i></div></div><div id="stars"><b>★</b><b>★</b><b>★</b><b>★</b><b>★</b></div><div id="big"></div>
   <div id="keys">رانندگی: فلش‌ها یا WASD · Shift نیترو · Space ترمزدستی · C دوربین · V ضبط ویدیو · H مخفی‌کردن دکمه‌ها</div>
-  <div id="touch"><div id="steer"><div id="knob"></div></div><div class="pedal" id="gas">گاز</div><div class="pedal" id="brk">ترمز</div></div>
+  <div id="touch"><div id="steer"><div id="knob"></div></div><div class="pedal" id="gas">گاز</div><div class="pedal" id="brk">ترمز</div><div class="pedal small" id="nos">نیترو</div><div class="pedal small" id="hand">دستی</div></div>
 </div>
 <div id="toast"></div>
 <div id="keyBox" style="position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;background:rgba(5,3,10,.85);direction:rtl"><div style="background:#1a1222;padding:22px;border-radius:18px;width:min(420px,90vw);display:flex;flex-direction:column;gap:12px;font-size:15px"><b style="font-size:18px">کلید Google Maps</b><span style="opacity:.8">برای نقشه‌ی سه‌بعدی واقعی، یک بار کلید را وارد کن. فقط روی همین دستگاه ذخیره می‌شود.</span><input id="keyIn" style="padding:12px;border-radius:10px;border:0;font:14px monospace;direction:ltr;user-select:text;-webkit-user-select:text;touch-action:auto" placeholder="AIza..."><button id="keyOk" class="btn" style="background:#ff3d8b">ذخیره و شروع</button><button id="keySkip" class="btn">بدون نقشه‌ی گوگل</button></div></div>
 <div id="attr"><b>Google</b> · Map data ©2026 Google</div>
 <script>window.ASSET_BASE="a/";window.M3_BASE="m3/";window.DRACO_PATH="draco/";</script>
-<script src="bridge-v1.js?v=2"></script>
+<script src="bridge-v1.js?v=3"></script>
 </body>
 </html>
